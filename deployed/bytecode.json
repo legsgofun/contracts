@@ -1,5 +1,5 @@
 {
-  "_about": "keccak256 of the creation and runtime bytecode of the six contracts as compiled for the BSC mainnet deployment of 2026-12-17 (solc 0.8.26+commit.8a97fa7a, optimizer 200 runs, evmVersion cancun, viaIR). Runtime hashes are of the compiler output, i.e. with immutables still zero. immutableReferences are byte ranges inside the runtime code that the constructor fills in.",
+  "_about": "Bytecode of every contract deployed on BSC mainnet (chain 56), as produced by the compiler input listed in verifyInput. creationKeccak and runtimeKeccak are keccak256 of the compiler output (runtime with immutables still zero). runtimeCodeKeccak is the runtime without the trailing CBOR metadata. immutableReferences are byte ranges in the runtime code that the constructor fills in. freshBuild says what a build of the current contracts/ tree is expected to give: exact = byte-identical; metadata-only = identical executable code, different metadata hash; none = the source is no longer in contracts/ (see history/).",
   "solc": "0.8.26+commit.8a97fa7a",
   "settings": {
     "optimizer": {
@@ -9,11 +9,106 @@
     "evmVersion": "cancun",
     "viaIR": true
   },
-  "contracts": {
-    "SubmaniaNFT": {
+  "contracts": [
+    {
+      "contract": "SubmaniaBurner",
+      "address": "0xd80528320F8D3eada1ef7D708ECB4A101da9DFa4",
+      "status": "current",
+      "generation": "2026-12-17",
+      "verifyInput": "verify/2026-12-17/SubmaniaBurner.standard-input.json",
+      "sourceName": "contracts/BNB/flap-nft/SubmaniaBurner.sol",
+      "constructorTypes": [
+        "address",
+        "address",
+        "address",
+        "address"
+      ],
+      "freshBuild": "exact",
+      "creationKeccak": "0x2ea670e8a2dd7e1a40c1b3ea5a03aae756c80f923aeaefa30eb4b43e4dddaf03",
+      "runtimeKeccak": "0xb7ef17c00532dcf21ffc9f6debf0bb635b45e886fa8e56124e97b955db4225b0",
+      "runtimeCodeKeccak": "0x9ecf2a7dc522716f44a5dde07d5529486cfed58a458dfadf817c9bcd1379a22f",
+      "creationSize": 6484,
+      "runtimeSize": 5665,
+      "immutableReferences": {
+        "1076": [
+          {
+            "length": 32,
+            "start": 1694
+          },
+          {
+            "length": 32,
+            "start": 1976
+          },
+          {
+            "length": 32,
+            "start": 2459
+          },
+          {
+            "length": 32,
+            "start": 4870
+          }
+        ],
+        "1079": [
+          {
+            "length": 32,
+            "start": 465
+          },
+          {
+            "length": 32,
+            "start": 3446
+          }
+        ],
+        "1081": [
+          {
+            "length": 32,
+            "start": 998
+          },
+          {
+            "length": 32,
+            "start": 3385
+          },
+          {
+            "length": 32,
+            "start": 3793
+          },
+          {
+            "length": 32,
+            "start": 5018
+          }
+        ],
+        "1084": [
+          {
+            "length": 32,
+            "start": 816
+          },
+          {
+            "length": 32,
+            "start": 3842
+          },
+          {
+            "length": 32,
+            "start": 5074
+          }
+        ]
+      }
+    },
+    {
+      "contract": "SubmaniaNFT",
+      "address": "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
+      "status": "current",
+      "generation": "2026-12-17",
+      "verifyInput": "verify/2026-12-17/SubmaniaNFT.standard-input.json",
       "sourceName": "contracts/BNB/flap-nft/SubmaniaNFT.sol",
+      "constructorTypes": [
+        "string",
+        "string",
+        "address",
+        "address"
+      ],
+      "freshBuild": "exact",
       "creationKeccak": "0xd97e2dd7549936bc692741ac37ee8f3776a615c01ec0a51118e8b64638fc3926",
       "runtimeKeccak": "0x58443ad25adb9e014c339142c2b764196cc8733c7d6f7a5222849c6198e5fb2e",
+      "runtimeCodeKeccak": "0xaed05190640bc91653b155f1f17b0a13ca63414132857226af81cbf852f6bfe7",
       "creationSize": 14770,
       "runtimeSize": 12617,
       "immutableReferences": {
@@ -61,10 +156,155 @@
         ]
       }
     },
-    "SubmaniaGate": {
+    {
+      "contract": "SubmaniaVault",
+      "address": "0x06c290BA8de63E53C80819D0eD5B36D30E8C65f3",
+      "status": "current",
+      "generation": "2026-12-18",
+      "verifyInput": "verify/2026-12-18/SubmaniaVault.standard-input.json",
+      "sourceName": "contracts/BNB/flap-nft/SubmaniaVault.sol",
+      "constructorTypes": [
+        "address",
+        "address",
+        "address"
+      ],
+      "freshBuild": "exact",
+      "creationKeccak": "0xc49d0f3cff4d7f2c77fb3c4e039b70e4d5577d61bd492371d907412d7b44149a",
+      "runtimeKeccak": "0x00f7ba756d34883785bd7c8b2c4791aea0ea40c4dfbb067125d1ffb1a555cf7a",
+      "runtimeCodeKeccak": "0x41288fb3ade223dfc57fca6c5b28fddc3998fb77d468dd78f35af3c963d0ae8e",
+      "creationSize": 7911,
+      "runtimeSize": 7421,
+      "immutableReferences": {
+        "5477": [
+          {
+            "length": 32,
+            "start": 3982
+          },
+          {
+            "length": 32,
+            "start": 4128
+          },
+          {
+            "length": 32,
+            "start": 5489
+          },
+          {
+            "length": 32,
+            "start": 6234
+          }
+        ],
+        "5479": [
+          {
+            "length": 32,
+            "start": 2710
+          },
+          {
+            "length": 32,
+            "start": 3031
+          }
+        ],
+        "5481": [
+          {
+            "length": 32,
+            "start": 4372
+          },
+          {
+            "length": 32,
+            "start": 5126
+          }
+        ]
+      }
+    },
+    {
+      "contract": "SubmaniaVaultFactory",
+      "address": "0x42738c742898445B57024F994b6c4eFb9efD46D3",
+      "status": "current",
+      "generation": "2026-12-17",
+      "verifyInput": "verify/2026-12-17/SubmaniaVaultFactory.standard-input.json",
+      "sourceName": "contracts/BNB/flap-nft/SubmaniaVaultFactory.sol",
+      "constructorTypes": [
+        "address",
+        "address",
+        "address",
+        "address",
+        "address"
+      ],
+      "freshBuild": "metadata-only",
+      "creationKeccak": "0x734c2ab891f31322ad6c9db09c2dfc7538b115390740d98852c166ef0a4a6b7f",
+      "runtimeKeccak": "0xf1f09a5b2c6809da74695e50c18d3fe4ba8d7ed6e00975b4288ba25967ba7c33",
+      "runtimeCodeKeccak": "0x0c3af8b3f49de3a1dcf72835a17f62db6be8301cb5cf1cf773e5478d817693b8",
+      "creationSize": 10064,
+      "runtimeSize": 8355,
+      "immutableReferences": {
+        "7584": [
+          {
+            "length": 32,
+            "start": 2022
+          },
+          {
+            "length": 32,
+            "start": 5359
+          }
+        ],
+        "7586": [
+          {
+            "length": 32,
+            "start": 1075
+          },
+          {
+            "length": 32,
+            "start": 1515
+          },
+          {
+            "length": 32,
+            "start": 2929
+          },
+          {
+            "length": 32,
+            "start": 4848
+          }
+        ],
+        "7589": [
+          {
+            "length": 32,
+            "start": 1160
+          },
+          {
+            "length": 32,
+            "start": 2860
+          },
+          {
+            "length": 32,
+            "start": 4571
+          },
+          {
+            "length": 32,
+            "start": 4982
+          },
+          {
+            "length": 32,
+            "start": 5591
+          }
+        ]
+      }
+    },
+    {
+      "contract": "SubmaniaGate",
+      "address": "0x3EdB9eC9d2F3aF8c9AcEcCAd24C432aB04377aF9",
+      "status": "current",
+      "generation": "2026-12-17",
+      "verifyInput": "verify/2026-12-17/SubmaniaGate.standard-input.json",
       "sourceName": "contracts/BNB/flap-nft/SubmaniaGate.sol",
+      "constructorTypes": [
+        "address",
+        "address",
+        "address",
+        "address"
+      ],
+      "freshBuild": "exact",
       "creationKeccak": "0xf6eb995b57bf23db774ae429c4d59daed61410d7d687dd82bbd1e1758d6e178b",
       "runtimeKeccak": "0xdc8c8457612c627197254f499e4023905a7be1e0d605904d01b44b1946d4480b",
+      "runtimeCodeKeccak": "0xefd0ac980de4c8af13f5dc5a1a492c30e6fd8b6f2e7687835c20881a045547e0",
       "creationSize": 8279,
       "runtimeSize": 6792,
       "immutableReferences": {
@@ -174,10 +414,61 @@
         ]
       }
     },
-    "SubmaniaVault": {
+    {
+      "contract": "SubmaniaMarket",
+      "address": "0xf735d604F6B0B08882c6C849e3273C98C0dBA5E4",
+      "status": "current",
+      "generation": "2026-12-18",
+      "verifyInput": "verify/2026-12-18/SubmaniaMarket.standard-input.json",
+      "sourceName": "contracts/BNB/flap-nft/SubmaniaMarket.sol",
+      "constructorTypes": [
+        "address",
+        "address",
+        "address"
+      ],
+      "freshBuild": "exact",
+      "creationKeccak": "0x18f76573a01b3783a09bde330fd8d490e49d0dc7eb350fe553352d21b015144f",
+      "runtimeKeccak": "0xd6763e8f0ec7f54de6eee961d7924497a6dbd8c780a5c34c771ed6d473e4e0cf",
+      "runtimeCodeKeccak": "0xc5873785d84ffa324faa2cf218f0da858ad33e88e42fe345dfc5690a506e4770",
+      "creationSize": 4799,
+      "runtimeSize": 4340,
+      "immutableReferences": {
+        "488": [
+          {
+            "length": 32,
+            "start": 831
+          },
+          {
+            "length": 32,
+            "start": 1922
+          },
+          {
+            "length": 32,
+            "start": 2560
+          },
+          {
+            "length": 32,
+            "start": 3714
+          }
+        ]
+      }
+    },
+    {
+      "contract": "SubmaniaVault",
+      "address": "0x9Cce5B51df354c4e61B62Dc08b4bd9Ec03267D09",
+      "status": "superseded",
+      "generation": "2026-12-17",
+      "verifyInput": "verify/2026-12-17/SubmaniaVault.standard-input.json",
       "sourceName": "contracts/BNB/flap-nft/SubmaniaVault.sol",
+      "constructorTypes": [
+        "address",
+        "address",
+        "address"
+      ],
+      "freshBuild": "none",
       "creationKeccak": "0x84247c5604d5e7031b50b448f3b98f2d7bf98087908f1ab432d4d5d3ea9d629d",
       "runtimeKeccak": "0x11feb4eb5c2385bb24c9188e04e64636a05fab7da94cc4e6bc4b57d405a007b8",
+      "runtimeCodeKeccak": "0x73ea6f4615b8810a6d56013defd648563454ef80c98c4c10e30e933c63c56916",
       "creationSize": 7919,
       "runtimeSize": 7429,
       "immutableReferences": {
@@ -221,138 +512,22 @@
         ]
       }
     },
-    "SubmaniaVaultFactory": {
-      "sourceName": "contracts/BNB/flap-nft/SubmaniaVaultFactory.sol",
-      "creationKeccak": "0x734c2ab891f31322ad6c9db09c2dfc7538b115390740d98852c166ef0a4a6b7f",
-      "runtimeKeccak": "0xf1f09a5b2c6809da74695e50c18d3fe4ba8d7ed6e00975b4288ba25967ba7c33",
-      "creationSize": 10064,
-      "runtimeSize": 8355,
-      "immutableReferences": {
-        "7584": [
-          {
-            "length": 32,
-            "start": 2022
-          },
-          {
-            "length": 32,
-            "start": 5359
-          }
-        ],
-        "7586": [
-          {
-            "length": 32,
-            "start": 1075
-          },
-          {
-            "length": 32,
-            "start": 1515
-          },
-          {
-            "length": 32,
-            "start": 2929
-          },
-          {
-            "length": 32,
-            "start": 4848
-          }
-        ],
-        "7589": [
-          {
-            "length": 32,
-            "start": 1160
-          },
-          {
-            "length": 32,
-            "start": 2860
-          },
-          {
-            "length": 32,
-            "start": 4571
-          },
-          {
-            "length": 32,
-            "start": 4982
-          },
-          {
-            "length": 32,
-            "start": 5591
-          }
-        ]
-      }
-    },
-    "SubmaniaBurner": {
-      "sourceName": "contracts/BNB/flap-nft/SubmaniaBurner.sol",
-      "creationKeccak": "0x2ea670e8a2dd7e1a40c1b3ea5a03aae756c80f923aeaefa30eb4b43e4dddaf03",
-      "runtimeKeccak": "0xb7ef17c00532dcf21ffc9f6debf0bb635b45e886fa8e56124e97b955db4225b0",
-      "creationSize": 6484,
-      "runtimeSize": 5665,
-      "immutableReferences": {
-        "1076": [
-          {
-            "length": 32,
-            "start": 1694
-          },
-          {
-            "length": 32,
-            "start": 1976
-          },
-          {
-            "length": 32,
-            "start": 2459
-          },
-          {
-            "length": 32,
-            "start": 4870
-          }
-        ],
-        "1079": [
-          {
-            "length": 32,
-            "start": 465
-          },
-          {
-            "length": 32,
-            "start": 3446
-          }
-        ],
-        "1081": [
-          {
-            "length": 32,
-            "start": 998
-          },
-          {
-            "length": 32,
-            "start": 3385
-          },
-          {
-            "length": 32,
-            "start": 3793
-          },
-          {
-            "length": 32,
-            "start": 5018
-          }
-        ],
-        "1084": [
-          {
-            "length": 32,
-            "start": 816
-          },
-          {
-            "length": 32,
-            "start": 3842
-          },
-          {
-            "length": 32,
-            "start": 5074
-          }
-        ]
-      }
-    },
-    "SubmaniaMarket": {
+    {
+      "contract": "SubmaniaMarket",
+      "address": "0x69d744290f7a6D39A7631225829a4dd81329057d",
+      "status": "superseded",
+      "generation": "2026-12-17",
+      "verifyInput": "verify/2026-12-17/SubmaniaMarket.standard-input.json",
       "sourceName": "contracts/BNB/flap-nft/SubmaniaMarket.sol",
+      "constructorTypes": [
+        "address",
+        "address",
+        "address"
+      ],
+      "freshBuild": "none",
       "creationKeccak": "0x3d970ed3873c8d47404b70fd8501d40029a2fd24f90f339c6cd1ed590ec82184",
       "runtimeKeccak": "0x8a4d4e48328dfce8fc8a29cd0612c339fe59c3dd4306419d53010aad811c8ed3",
+      "runtimeCodeKeccak": "0x693b5b9ea2c8df10235848c865e700e3f445cde2bcf20a626dcea3e57f0042ee",
       "creationSize": 4687,
       "runtimeSize": 4228,
       "immutableReferences": {
@@ -376,5 +551,5 @@
         ]
       }
     }
-  }
+  ]
 }

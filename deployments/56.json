@@ -51,18 +51,19 @@
     "vaultImpl": {
       "status": "done",
       "contract": "SubmaniaVault",
-      "address": "0x9Cce5B51df354c4e61B62Dc08b4bd9Ec03267D09",
+      "address": "0x06c290BA8de63E53C80819D0eD5B36D30E8C65f3",
       "args": [
         "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
         "0x42738c742898445B57024F994b6c4eFb9efD46D3",
         "0xd80528320F8D3eada1ef7D708ECB4A101da9DFa4"
       ],
-      "txHash": "0x46b9dda51b8244e71fee62112e3e85ffdbf569e7e9d8ae35be4d57543b73c50f",
-      "block": 139937372,
-      "gasUsed": "1710725",
-      "runtimeKeccak": "0x22081e59ec7bf60debdce17921fc63ccf346e2c3c1dcf78b65d90651c3218bda",
-      "predictedFactory": "0x42738c742898445B57024F994b6c4eFb9efD46D3",
-      "at": "2026-12-17T20:29:35.724Z"
+      "txHash": "0x2754a51a20aa1771e22e7209e184e06f00419442aa7c03d2cf84c2fe4fee8d5e",
+      "block": 139955025,
+      "gasUsed": "1708966",
+      "runtimeKeccak": "0xd5905e03e7f552b1c0231af0bad075f4b036b40c41b2ff78922dfb08f6becc7c",
+      "verifySet": "2026-12-18",
+      "at": "2026-12-17T22:41:59.724Z",
+      "via": "upgrade-2026-12-17-1"
     },
     "factory": {
       "status": "done",
@@ -114,17 +115,19 @@
     "market": {
       "status": "done",
       "contract": "SubmaniaMarket",
-      "address": "0x69d744290f7a6D39A7631225829a4dd81329057d",
+      "address": "0xf735d604F6B0B08882c6C849e3273C98C0dBA5E4",
       "args": [
         "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
         "0xAd762e0591f7067d7A32DA179D169815ec6403E4",
         "0xAd762e0591f7067d7A32DA179D169815ec6403E4"
       ],
-      "txHash": "0x7febbf2ad544dc6403c81918dfdac931721fa07cd7aeae70048f4f0ab237d510",
-      "block": 139937428,
-      "gasUsed": "1046157",
-      "runtimeKeccak": "0x2e58cf9e5a5490613df3e29e341de0faae806379023f70abf2c9031ecffe2d55",
-      "at": "2026-12-17T20:30:01.068Z"
+      "txHash": "0x34c004ecc8bfe2bb6a2d93d557ed6d4df8997a79c626a480a5c47dab6135fd12",
+      "block": 139955046,
+      "gasUsed": "1070363",
+      "runtimeKeccak": "0xc932e84300caa82df00d842bc07ca35f667cc50dff3e278d01e31d3dce526f0d",
+      "verifySet": "2026-12-18",
+      "at": "2026-12-17T22:42:10.323Z",
+      "via": "upgrade-2026-12-17-1"
     },
     "nft.addKind.1": {
       "status": "done",
@@ -155,6 +158,108 @@
       "at": "2026-12-17T20:31:07.431Z"
     }
   },
-  "superseded": [],
-  "completedAt": "2026-12-17T20:31:07.439Z"
+  "superseded": [
+    {
+      "status": "done",
+      "contract": "SubmaniaVault",
+      "address": "0x9Cce5B51df354c4e61B62Dc08b4bd9Ec03267D09",
+      "args": [
+        "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
+        "0x42738c742898445B57024F994b6c4eFb9efD46D3",
+        "0xd80528320F8D3eada1ef7D708ECB4A101da9DFa4"
+      ],
+      "txHash": "0x46b9dda51b8244e71fee62112e3e85ffdbf569e7e9d8ae35be4d57543b73c50f",
+      "block": 139937372,
+      "gasUsed": "1710725",
+      "runtimeKeccak": "0x22081e59ec7bf60debdce17921fc63ccf346e2c3c1dcf78b65d90651c3218bda",
+      "predictedFactory": "0x42738c742898445B57024F994b6c4eFb9efD46D3",
+      "at": "2026-12-17T20:29:35.724Z",
+      "id": "vaultImpl",
+      "how": "upgrade",
+      "supersededAt": "2026-12-17T22:42:04.895Z",
+      "replacedBy": "0x06c290BA8de63E53C80819D0eD5B36D30E8C65f3",
+      "reason": "superseded by upgrade upgrade-2026-12-17-1: VaultFactory.upgradeVaultImplementation(0x06c290BA8de63E53C80819D0eD5B36D30E8C65f3) tx 0xe60bf4dac060eb933c257b45b9b26cf4ce68d7fc2525f5012dbf10a993b8a407"
+    },
+    {
+      "status": "done",
+      "contract": "SubmaniaMarket",
+      "address": "0x69d744290f7a6D39A7631225829a4dd81329057d",
+      "args": [
+        "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4"
+      ],
+      "txHash": "0x7febbf2ad544dc6403c81918dfdac931721fa07cd7aeae70048f4f0ab237d510",
+      "block": 139937428,
+      "gasUsed": "1046157",
+      "runtimeKeccak": "0x2e58cf9e5a5490613df3e29e341de0faae806379023f70abf2c9031ecffe2d55",
+      "at": "2026-12-17T20:30:01.068Z",
+      "id": "market",
+      "how": "redeploy",
+      "supersededAt": "2026-12-17T22:42:10.325Z",
+      "replacedBy": "0xf735d604F6B0B08882c6C849e3273C98C0dBA5E4",
+      "reason": "superseded by redeploy upgrade-2026-12-17-1: new SubmaniaMarket 0xf735d604F6B0B08882c6C849e3273C98C0dBA5E4; the old Market is abandoned (no kill switch: it stays callable for anyone who approved it)"
+    }
+  ],
+  "completedAt": "2026-12-17T20:31:07.439Z",
+  "upgrades": [
+    {
+      "id": "upgrade-2026-12-17-1",
+      "startedAt": "2026-12-17T22:41:55.418Z",
+      "vault": true,
+      "market": true,
+      "artifacts": {
+        "verifySet": "2026-12-18",
+        "compiledAt": "2026-12-17T21:47:18.226Z",
+        "contracts": {
+          "SubmaniaVault": "0xc49d0f3cff4d7f2c77fb3c4e039b70e4d5577d61bd492371d907412d7b44149a",
+          "SubmaniaMarket": "0x18f76573a01b3783a09bde330fd8d490e49d0dc7eb350fe553352d21b015144f"
+        }
+      },
+      "steps": {
+        "vaultImpl": {
+          "status": "done",
+          "contract": "SubmaniaVault",
+          "address": "0x06c290BA8de63E53C80819D0eD5B36D30E8C65f3",
+          "args": [
+            "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
+            "0x42738c742898445B57024F994b6c4eFb9efD46D3",
+            "0xd80528320F8D3eada1ef7D708ECB4A101da9DFa4"
+          ],
+          "txHash": "0x2754a51a20aa1771e22e7209e184e06f00419442aa7c03d2cf84c2fe4fee8d5e",
+          "block": 139955025,
+          "gasUsed": "1708966",
+          "runtimeKeccak": "0xd5905e03e7f552b1c0231af0bad075f4b036b40c41b2ff78922dfb08f6becc7c",
+          "verifySet": "2026-12-18",
+          "at": "2026-12-17T22:41:59.724Z"
+        },
+        "vault.upgrade": {
+          "status": "done",
+          "txHash": "0xe60bf4dac060eb933c257b45b9b26cf4ce68d7fc2525f5012dbf10a993b8a407",
+          "block": 139955038,
+          "gasUsed": "42714",
+          "at": "2026-12-17T22:42:04.894Z"
+        },
+        "market": {
+          "status": "done",
+          "contract": "SubmaniaMarket",
+          "address": "0xf735d604F6B0B08882c6C849e3273C98C0dBA5E4",
+          "args": [
+            "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
+            "0xAd762e0591f7067d7A32DA179D169815ec6403E4",
+            "0xAd762e0591f7067d7A32DA179D169815ec6403E4"
+          ],
+          "txHash": "0x34c004ecc8bfe2bb6a2d93d557ed6d4df8997a79c626a480a5c47dab6135fd12",
+          "block": 139955046,
+          "gasUsed": "1070363",
+          "runtimeKeccak": "0xc932e84300caa82df00d842bc07ca35f667cc50dff3e278d01e31d3dce526f0d",
+          "verifySet": "2026-12-18",
+          "at": "2026-12-17T22:42:10.323Z"
+        }
+      },
+      "vaultPromotedAt": "2026-12-17T22:42:04.895Z",
+      "marketPromotedAt": "2026-12-17T22:42:10.325Z",
+      "completedAt": "2026-12-17T22:42:10.325Z"
+    }
+  ]
 }

@@ -189,3 +189,34 @@ contract MockSubRejecter {
         require(accept, "no BNB");
     }
 }
+
+/// Forced send (no receive(), no sync): selfdestruct still moves the balance after EIP-6780 (Cancun; BSC included).
+contract MockSubForceSend {
+    constructor(address payable target) payable {
+        selfdestruct(target);
+    }
+}
+
+interface IMockSubNftLike {
+    function transferFrom(address from, address to, uint256 tokenId) external;
+}
+
+/// Marketplace-style operator / attacker: in ONE tx, force-sends `msg.value` to `vault` (if any) and then moves the NFT
+/// as an approved operator (like a third-party marketplace settling a sale) to `to`.
+contract MockSubForceThenTransfer {
+    function run(address payable vault, IMockSubNftLike nft, address from, address to, uint256 tokenId) external payable {
+        if (msg.value != 0) new MockSubForceSend{value: msg.value}(vault);
+        nft.transferFrom(from, to, tokenId);
+    }
+}
+
+/// Records the gas the NFT hook actually receives (gasleft() at entry of onNftTransfer).
+contract MockSubGasProbeVault {
+    uint256 public seenGas;
+
+    function onNftTransfer(address) external {
+        seenGas = gasleft();
+    }
+
+    function poke() external {}
+}

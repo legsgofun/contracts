@@ -403,6 +403,29 @@ describe("Submania local — market", () => {
     expect(await ethers.provider.getBalance(rej.target)).to.eq(E("0.95"));
     expect(await m.totalPending()).to.eq(0n);
   });
+
+  // [FEE-SNAPSHOT 2026-12-18] owner changes the fee between list and buy → the listing keeps the fee it was listed with
+  it("fee snapshot: owner raises the fee after listing → seller still gets the listed terms; new listings use the new fee", async () => {
+    const s = await deploy();
+    await mintN(s, s.alice.address, 2);
+    const m = await mk(s);
+    await (await m.setFee(100, s.feeW.address)).wait(); // 1%
+    await (await s.nft.connect(s.alice).setApprovalForAll(m.target, true)).wait();
+    const rcList = await (await m.connect(s.alice).list(1, E("1"))).wait();
+    expect((await m.listings(1)).feeBps).to.eq(100n);
+    await (await m.setFee(500, s.feeW.address)).wait(); // raised to the 5% cap after listing
+    const a0 = await ethers.provider.getBalance(s.alice.address);
+    const f0 = await ethers.provider.getBalance(s.feeW.address);
+    const tx = m.connect(s.bob).buy(1, { value: E("1") });
+    await expect(tx).to.emit(m, "Sold").withArgs(1, s.alice.address, s.bob.address, E("1"), E("0.01"));
+    const rcBuy = await (await tx).wait();
+    expect((await ethers.provider.getBalance(s.alice.address)) - a0).to.eq(E("0.99"));
+    expect((await ethers.provider.getBalance(s.feeW.address)) - f0).to.eq(E("0.01"));
+    await (await m.connect(s.alice).list(2, E("1"))).wait(); // listed after the change → 5%
+    expect((await m.listings(2)).feeBps).to.eq(500n);
+    await expect(m.connect(s.bob).buy(2, { value: E("1") })).to.emit(m, "Sold").withArgs(2, s.alice.address, s.bob.address, E("1"), E("0.05"));
+    console.log(`      FEE_SNAPSHOT_NOTES list gas ${rcList!.gasUsed} · buy gas (no vault) ${rcBuy!.gasUsed}`);
+  });
 });
 
 // ---------------------------------------------------------------------------------------------------------------- launch permit

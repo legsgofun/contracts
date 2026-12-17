@@ -24,6 +24,9 @@ contract SubmaniaMarket is Ownable2Step, ReentrancyGuard {
         address seller;
         uint256 price;
         uint256 nonce;
+        // [FEE-SNAPSHOT 2026-12-18] fee in force when listed; `buy` charges this, so a later `setFee` cannot cut the
+        // seller's proceeds below the listed terms. Appended last so `listings(id)` keeps its first three outputs.
+        uint16 feeBps;
     }
 
     mapping(uint256 => Listing) public listings;
@@ -65,7 +68,7 @@ contract SubmaniaMarket is Ownable2Step, ReentrancyGuard {
         if (price == 0) revert ZeroPrice();
         if (nft.ownerOf(tokenId) != msg.sender) revert NotOwner();
         if (nft.getApproved(tokenId) != address(this) && !nft.isApprovedForAll(msg.sender, address(this))) revert NotApproved();
-        listings[tokenId] = Listing(msg.sender, price, nft.transferNonce(tokenId));
+        listings[tokenId] = Listing(msg.sender, price, nft.transferNonce(tokenId), feeBps); // [FEE-SNAPSHOT]
         emit Listed(tokenId, msg.sender, price);
     }
 
@@ -97,7 +100,7 @@ contract SubmaniaMarket is Ownable2Step, ReentrancyGuard {
         }
         nft.safeTransferFrom(l.seller, msg.sender, tokenId); // hook credits pre-sale revenue to the seller
 
-        uint256 fee = (l.price * feeBps) / 10_000;
+        uint256 fee = (l.price * l.feeBps) / 10_000; // [FEE-SNAPSHOT] listed terms, not the live fee
         emit Sold(tokenId, l.seller, msg.sender, l.price, fee);
         if (fee != 0) _pay(feeWallet, fee);
         _pay(l.seller, l.price - fee);

@@ -9,7 +9,7 @@
   },
   "scripts": {
     "compile": "hardhat compile",
-    "test": "hardhat test test/flap-nft/SubmaniaLocal.test.ts",
+    "test": "hardhat test test/flap-nft/SubmaniaLocal.test.ts test/flap-nft/SubmaniaHookGas.test.ts",
     "test:fork": "FLAP_FORK=mainnet FORK_CHAIN_ID=56 hardhat test test/flap-nft/SubmaniaFork.bsc.test.ts",
     "check-bytecode": "hardhat compile && node scripts/check-bytecode.mjs"
   },
@@ -24,6 +24,7 @@
     "chai": "4.5.0",
     "ethers": "6.16.0",
     "hardhat": "2.28.2",
+    "solc": "0.8.26",
     "ts-node": "10.9.2",
     "typescript": "5.9.3"
   }

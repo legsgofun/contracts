@@ -109,9 +109,15 @@ contract SubmaniaVault is Initializable, ReentrancyGuard {
     // ------------------------------------------------------------------ NFT hook
 
     /// @notice Called by the NFT contract on every real transfer of this vault's NFT. Freezes the holder's share.
+    /// @dev Freeze ONLY, no `_sync()` (FLAP-NFT-1 HOOK-GAS, 2026-12-18). The NFT runs this hook under try/catch with a
+    ///      fixed gas budget; if it fails the transfer still happens and the live share would go to the NEW holder. With
+    ///      `_sync()` inside, anyone could raise the hook's cost with a 1-wei forced send (selfdestruct) right before a
+    ///      transfer (measured worst case 95,855 of 100,000). Without it the cost depends on nothing an outsider controls.
+    ///      Safe because every real revenue path (Flap dispatch, direct sends) enters through `receive()`, which syncs;
+    ///      balance that is still unsynced here can only be a forced send, i.e. a donation, and it is recognized at the
+    ///      next sync for whoever holds the NFT then. The invariant is untouched: only nftAccrued → totalOwed moves.
     function onNftTransfer(address from) external {
         if (msg.sender != address(nft)) revert OnlyNft();
-        _sync();
         uint256 amt = nftAccrued;
         if (amt == 0) return;
         nftAccrued = 0;
