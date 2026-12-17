@@ -1,0 +1,160 @@
+{
+  "chainId": 56,
+  "network": "bsc",
+  "deployer": "0xAd762e0591f7067d7A32DA179D169815ec6403E4",
+  "configKeccak": "0xc93e4efff47abe5c659dbd1bb0e822f6fb0041ee65a4fc1ecea38c9a4fd75920",
+  "artifacts": {
+    "solc": "0.8.26+commit.8a97fa7a",
+    "compiledAt": "2026-12-17T19:45:41.609Z",
+    "contracts": {
+      "SubmaniaNFT": "0xd97e2dd7549936bc692741ac37ee8f3776a615c01ec0a51118e8b64638fc3926",
+      "SubmaniaGate": "0xf6eb995b57bf23db774ae429c4d59daed61410d7d687dd82bbd1e1758d6e178b",
+      "SubmaniaVault": "0x84247c5604d5e7031b50b448f3b98f2d7bf98087908f1ab432d4d5d3ea9d629d",
+      "SubmaniaVaultFactory": "0x734c2ab891f31322ad6c9db09c2dfc7538b115390740d98852c166ef0a4a6b7f",
+      "SubmaniaBurner": "0x2ea670e8a2dd7e1a40c1b3ea5a03aae756c80f923aeaefa30eb4b43e4dddaf03",
+      "SubmaniaMarket": "0x3d970ed3873c8d47404b70fd8501d40029a2fd24f90f339c6cd1ed590ec82184"
+    }
+  },
+  "steps": {
+    "burner": {
+      "status": "done",
+      "contract": "SubmaniaBurner",
+      "address": "0xd80528320F8D3eada1ef7D708ECB4A101da9DFa4",
+      "args": [
+        "0xe2cE6ab80874Fa9Fa2aAE65D277Dd6B8e65C9De0",
+        "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4"
+      ],
+      "txHash": "0x0decf5264aeccea80fd7e17b1c465e1ac076598ab382ed4c31b09864a72df408",
+      "block": 139937346,
+      "gasUsed": "1452082",
+      "runtimeKeccak": "0x58965a87d1488079cb99ba094b3944f7c2eae033ebe972c2f688a9fb2009dbbb",
+      "at": "2026-12-17T20:29:25.069Z"
+    },
+    "nft": {
+      "status": "done",
+      "contract": "SubmaniaNFT",
+      "address": "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
+      "args": [
+        "Legsgo",
+        "LEGSGO",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4"
+      ],
+      "txHash": "0xab33f55bcd9d0c3b666dce87cf42f9c49d4a6a07ca5d3739dc1c2e2a620c5158",
+      "block": 139937361,
+      "gasUsed": "2911150",
+      "runtimeKeccak": "0x5c84fa15f7eaf9359e575610a7dbe8a213593d2f9ef541b37491d88692edbfc6",
+      "at": "2026-12-17T20:29:30.264Z"
+    },
+    "vaultImpl": {
+      "status": "done",
+      "contract": "SubmaniaVault",
+      "address": "0x9Cce5B51df354c4e61B62Dc08b4bd9Ec03267D09",
+      "args": [
+        "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
+        "0x42738c742898445B57024F994b6c4eFb9efD46D3",
+        "0xd80528320F8D3eada1ef7D708ECB4A101da9DFa4"
+      ],
+      "txHash": "0x46b9dda51b8244e71fee62112e3e85ffdbf569e7e9d8ae35be4d57543b73c50f",
+      "block": 139937372,
+      "gasUsed": "1710725",
+      "runtimeKeccak": "0x22081e59ec7bf60debdce17921fc63ccf346e2c3c1dcf78b65d90651c3218bda",
+      "predictedFactory": "0x42738c742898445B57024F994b6c4eFb9efD46D3",
+      "at": "2026-12-17T20:29:35.724Z"
+    },
+    "factory": {
+      "status": "done",
+      "contract": "SubmaniaVaultFactory",
+      "address": "0x42738c742898445B57024F994b6c4eFb9efD46D3",
+      "args": [
+        "0x90497450f2a706f1951b5bdda52B4E5d16f34C06",
+        "0x9e27098dcD8844bcc6287a557E0b4D09C86B8a4b",
+        "0x9Cce5B51df354c4e61B62Dc08b4bd9Ec03267D09",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4"
+      ],
+      "txHash": "0x3a6999324c86b1e47d1225158e662eaf1b80d940f62fb0cd91a4fd15c5e75d50",
+      "block": 139937385,
+      "gasUsed": "2138378",
+      "runtimeKeccak": "0x54ab2b80aef184d2fb8b5164084a857b1522633eb402cae29fcef5cc74cfe1ae",
+      "at": "2026-12-17T20:29:41.778Z"
+    },
+    "gate": {
+      "status": "done",
+      "contract": "SubmaniaGate",
+      "address": "0x3EdB9eC9d2F3aF8c9AcEcCAd24C432aB04377aF9",
+      "args": [
+        "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
+        "0x90497450f2a706f1951b5bdda52B4E5d16f34C06",
+        "0x42738c742898445B57024F994b6c4eFb9efD46D3",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4"
+      ],
+      "txHash": "0xcea8ee0bc367f14d19161ac665a79778b1402ae8ad3d3a6b0503276d9c305212",
+      "block": 139937397,
+      "gasUsed": "1589002",
+      "runtimeKeccak": "0xae4f3de9c960f47668fdb4178aac5c9ae9fc8d2d9ab99b75d1b87150e1979f99",
+      "at": "2026-12-17T20:29:46.666Z"
+    },
+    "factory.setGate": {
+      "status": "done",
+      "txHash": "0xf615b570c23872a3c8ff84b6a7f9d210ea35342bbde9009ed9930d7f706b220a",
+      "block": 139937409,
+      "gasUsed": "47387",
+      "at": "2026-12-17T20:29:51.148Z"
+    },
+    "nft.setGate": {
+      "status": "done",
+      "txHash": "0xe898decbbc2db6675b1b3725f563d639f5a505c454c360da5e062b374056e0a6",
+      "block": 139937419,
+      "gasUsed": "47755",
+      "at": "2026-12-17T20:29:55.634Z"
+    },
+    "market": {
+      "status": "done",
+      "contract": "SubmaniaMarket",
+      "address": "0x69d744290f7a6D39A7631225829a4dd81329057d",
+      "args": [
+        "0xca1f52673Bda478E062383187a0221E13F1eDC2c",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4",
+        "0xAd762e0591f7067d7A32DA179D169815ec6403E4"
+      ],
+      "txHash": "0x7febbf2ad544dc6403c81918dfdac931721fa07cd7aeae70048f4f0ab237d510",
+      "block": 139937428,
+      "gasUsed": "1046157",
+      "runtimeKeccak": "0x2e58cf9e5a5490613df3e29e341de0faae806379023f70abf2c9031ecffe2d55",
+      "at": "2026-12-17T20:30:01.068Z"
+    },
+    "nft.addKind.1": {
+      "status": "done",
+      "txHash": "0x253f6939aa331a232c8370b49df1ffa2a161a0206faff06157c8858850602a4e",
+      "block": 139937442,
+      "gasUsed": "96019",
+      "at": "2026-12-17T20:30:05.337Z"
+    },
+    "nft.addKind.2": {
+      "status": "done",
+      "txHash": "0xfabfd42807cae62dcc8de95e262df9e7bb00f63473040cff6678f7d5c4c343d9",
+      "block": 139937452,
+      "gasUsed": "78895",
+      "at": "2026-12-17T20:30:10.470Z"
+    },
+    "nft.addKind.3": {
+      "status": "done",
+      "txHash": "0x40372a51a645754b788e738d081668fad077565bfd12a42cc6d57b6bbe441255",
+      "block": 139937462,
+      "gasUsed": "78919",
+      "at": "2026-12-17T20:30:15.605Z"
+    },
+    "nft.setBaseURI": {
+      "status": "done",
+      "txHash": "0xf019a138323deff6713223fa4c70091f29a77329e24f019605f8b838e9ab676e",
+      "block": 139937519,
+      "gasUsed": "50997",
+      "at": "2026-12-17T20:31:07.431Z"
+    }
+  },
+  "superseded": [],
+  "completedAt": "2026-12-17T20:31:07.439Z"
+}
