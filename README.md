@@ -110,9 +110,9 @@ the creation and the runtime bytecode (checked on 2026-12-18), using the compile
 | `SubmaniaNFT` | `0xca1f52673Bda478E062383187a0221E13F1eDC2c` | [exact match](https://repo.sourcify.dev/56/0xca1f52673Bda478E062383187a0221E13F1eDC2c) | verified |
 | `SubmaniaGate` | `0x3EdB9eC9d2F3aF8c9AcEcCAd24C432aB04377aF9` | [exact match](https://repo.sourcify.dev/56/0x3EdB9eC9d2F3aF8c9AcEcCAd24C432aB04377aF9) | verified |
 | `SubmaniaVaultFactory` | `0x42738c742898445B57024F994b6c4eFb9efD46D3` | [exact match](https://repo.sourcify.dev/56/0x42738c742898445B57024F994b6c4eFb9efD46D3) | verified |
-| `SubmaniaVault` (implementation) | `0x06c290BA8de63E53C80819D0eD5B36D30E8C65f3` | [exact match](https://repo.sourcify.dev/56/0x06c290BA8de63E53C80819D0eD5B36D30E8C65f3) | pending |
+| `SubmaniaVault` (implementation) | `0x06c290BA8de63E53C80819D0eD5B36D30E8C65f3` | [exact match](https://repo.sourcify.dev/56/0x06c290BA8de63E53C80819D0eD5B36D30E8C65f3) | verified |
 | `SubmaniaBurner` | `0xd80528320F8D3eada1ef7D708ECB4A101da9DFa4` | [exact match](https://repo.sourcify.dev/56/0xd80528320F8D3eada1ef7D708ECB4A101da9DFa4) | verified |
-| `SubmaniaMarket` | `0xf735d604F6B0B08882c6C849e3273C98C0dBA5E4` | [exact match](https://repo.sourcify.dev/56/0xf735d604F6B0B08882c6C849e3273C98C0dBA5E4) | pending |
+| `SubmaniaMarket` | `0xf735d604F6B0B08882c6C849e3273C98C0dBA5E4` | [exact match](https://repo.sourcify.dev/56/0xf735d604F6B0B08882c6C849e3273C98C0dBA5E4) | verified |
 | `SubmaniaVault` (superseded) | `0x9Cce5B51df354c4e61B62Dc08b4bd9Ec03267D09` | [exact match](https://repo.sourcify.dev/56/0x9Cce5B51df354c4e61B62Dc08b4bd9Ec03267D09) | verified |
 | `SubmaniaMarket` (superseded) | `0x69d744290f7a6D39A7631225829a4dd81329057d` | [exact match](https://repo.sourcify.dev/56/0x69d744290f7a6D39A7631225829a4dd81329057d) | verified |
 

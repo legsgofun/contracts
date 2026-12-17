@@ -32,6 +32,7 @@ async function api(params, post) {
   const init = post
     ? { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ ...params, apikey: KEY }) }
     : {};
+  await sleep(450); // the free API tier allows 3 calls per second
   const res = await fetch(url, { ...init, signal: AbortSignal.timeout(60_000) });
   return res.json();
 }
