@@ -64,7 +64,26 @@ External contracts used:
   held by the deployer address `0xAd762e0591f7067d7A32DA179D169815ec6403E4`. They will be rotated.
 - The burner's main coin is not set yet (`mainToken` is `0x0`); until it is, the burner only accumulates BNB.
 - Vault upgrades are not locked.
-- BscScan source verification is pending. The exact standard-JSON compiler inputs are in [`verify/`](verify/).
+- Source code of all six contracts is verified on Sourcify (exact match, see below). BscScan's own verification is
+  pending.
+
+## Source verification
+
+All six contracts are verified on [Sourcify](https://sourcify.dev) with an exact match of both the creation and the
+runtime bytecode (checked on 2026-12-18):
+
+| Contract | Verified source |
+|---|---|
+| `SubmaniaNFT` | https://repo.sourcify.dev/56/0xca1f52673Bda478E062383187a0221E13F1eDC2c |
+| `SubmaniaGate` | https://repo.sourcify.dev/56/0x3EdB9eC9d2F3aF8c9AcEcCAd24C432aB04377aF9 |
+| `SubmaniaVaultFactory` | https://repo.sourcify.dev/56/0x42738c742898445B57024F994b6c4eFb9efD46D3 |
+| `SubmaniaVault` (implementation) | https://repo.sourcify.dev/56/0x9Cce5B51df354c4e61B62Dc08b4bd9Ec03267D09 |
+| `SubmaniaBurner` | https://repo.sourcify.dev/56/0xd80528320F8D3eada1ef7D708ECB4A101da9DFa4 |
+| `SubmaniaMarket` | https://repo.sourcify.dev/56/0x69d744290f7a6D39A7631225829a4dd81329057d |
+
+`node scripts/verify-sourcify.mjs --status` prints the current state; it needs no key. The exact standard-JSON
+compiler inputs that were submitted are in [`verify/`](verify/). `scripts/verify-bscscan.mjs` submits the same inputs
+to BscScan and needs an Etherscan API key in the environment.
 
 ## Trust model
 
@@ -113,6 +132,8 @@ deployments/56.json                BSC mainnet deployment record
 verify/                            standard-JSON compiler input per contract
 deployed/bytecode.json             hashes of the deployed creation and runtime bytecode
 scripts/check-bytecode.mjs         rebuild-and-compare script
+scripts/verify-sourcify.mjs        submit to / query Sourcify (no key)
+scripts/verify-bscscan.mjs         submit to BscScan (needs ETHERSCAN_API_KEY)
 ```
 
 The sources stay under `contracts/BNB/flap-nft/` on purpose. Solidity embeds a hash of the contract metadata in the
