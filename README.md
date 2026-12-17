@@ -73,8 +73,10 @@ External contracts used:
 ## Status
 
 - Not audited.
-- All owner roles, `mintSigner`, the burner `keeper`, the factory `upgradeAdmin` and the market fee wallet are still
-  held by the deployer address `0xAd762e0591f7067d7A32DA179D169815ec6403E4`. They will be rotated.
+- `mintSigner` is a separate server key, `0xfcAFB766384C59743599Cd6cc8665CB2C3ABf6F6` (set on 2026-12-18, tx
+  `0xcad99ca97582a2312b61e4fa45eacbaa3cb33b8ca9c563f73eb35b22ca9ff435`).
+- All owner roles, the burner `keeper`, the factory `upgradeAdmin` and the market fee wallet are still held by the
+  deployer address `0xAd762e0591f7067d7A32DA179D169815ec6403E4`. They will be rotated.
 - The burner's main coin is not set yet (`mainToken` is `0x0`); until it is, the burner only accumulates BNB.
 - Vault upgrades are not locked.
 - Source code: see [Source verification](#source-verification).
